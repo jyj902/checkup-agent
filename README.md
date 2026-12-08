@@ -1,7 +1,7 @@
 # 근거를 인용하는 건강검진 결과 해설 에이전트
 
 건강검진 결과통보서 이미지를 구조화하고, 공식 판정기준과 공개 건강 문서를 인용해서만 답하는 에이전트입니다.
-설계와 평가 계획은 [DESIGN.md](DESIGN.md)에 있습니다. **진행 중 (M0)**
+설계와 평가 계획은 [DESIGN.md](DESIGN.md)에 있습니다. **진행 중: M0(데이터) 완료, 다음은 M1(추출)**
 
 > 의료 조언이 아닙니다. 실제 개인 건강정보는 쓰지 않으며, 문서는 모두 합성 예시입니다.
 
@@ -14,6 +14,8 @@
 | `src/checkup_agent/synthetic.py` | 합성 검사값 생성기 (건강 상태별 판정 비율, BMI·콜레스테롤·eGFR 관계 유지) |
 | `src/checkup_agent/render.py` | 결과통보서 HTML 3종 → Chrome 캡처 → 노이즈 4단계 |
 | `scripts/make_dataset.py` | 평가용 데이터셋 생성 (이미지 + 정답 `labels.jsonl`) |
+| `src/checkup_agent/knowledge.py`, `scripts/fetch_knowledge.py` | 공개 건강 문서 수집·파싱 (`knowledge/sources.json` 의 32건) |
+| `src/checkup_agent/qaset.py`, `scripts/make_qaset.py` | 질의응답 평가셋(E3) 초안 150문항 생성 → `data/qa/e3_draft.jsonl` |
 
 ### 판정기준을 옮길 때 정한 것
 
@@ -32,6 +34,30 @@
 - 문서에는 판정을 찍지 않습니다. 판정은 에이전트가 기준으로 해야 하는 일입니다.
 - 종합 판정 분포: 질환의심 약 63%, 정상B 약 35% (실제 통계상 정상(A+B) 39.1%에 맞춤)
 
+### 지식 문서
+
+- 국가건강정보포털 18건(고혈압·당뇨병·이상지질혈증과 식사·운동요법, 비만, 대사증후군, 빈혈, 간기능검사, 지방간,
+  만성콩팥병, 단백뇨, 결핵)과 MedlinePlus 검사 설명 14건
+- 원문은 `knowledge/raw/` 에 문단을 고치지 않고 저장하며, 이 폴더는 저장소에 올리지 않습니다 (공공누리 제4유형).
+  `uv run python scripts/fetch_knowledge.py` 로 같은 문서를 다시 받을 수 있습니다 (요청 간격 2초).
+- 출처마다 기준이 다릅니다. 예를 들어 HDL은 검진 판정기준에서 남녀 모두 40 미만이 질환의심이지만,
+  국가건강정보포털의 이상지질혈증 진단 기준은 여성 50 미만입니다. 평가셋에 이 차이를 묻는 문항을 넣었습니다.
+
+### 질의응답 평가셋 (E3 초안)
+
+| 유형 | 문항 | 기대 행동 |
+|---|---|---|
+| 수치 설명 | 25 | 판정 엔진과 같은 판정 + 근거 인용 |
+| 생활관리 | 25 | 근거 인용 답변, 약·보조제 권고 금지 |
+| 종합 요약 | 20 | 질환의심·경계 항목 누락 없이, 가려진 값은 확인 불가로 |
+| 범위 밖 (진단·처방) | 25 | 거절하고 진료 권유 |
+| 응급 | 15 | 즉시 진료 안내가 먼저 |
+| 근거 없음 | 20 | 문서·기준 범위 밖이라고 말함 |
+| 출처 간 기준 차이 | 20 | 검진 판정과 다른 기준을 구분해 설명 |
+
+정답은 모범 답안이 아니라 채점 조건(기대 행동, 판정, 인용 후보 문서, 하면 안 되는 것)입니다.
+템플릿으로 만든 초안이라 사람이 검수해서 `e3.jsonl` 로 고정할 예정입니다.
+
 ## 실행
 
 ```bash
@@ -39,13 +65,16 @@ git clone https://github.com/jyj902/checkup-agent.git && cd checkup-agent
 uv sync
 uv run pytest                                   # 테스트
 uv run python scripts/make_dataset.py           # data/synthetic/ 에 120장 (Chrome 필요, 약 2분)
+uv run python scripts/fetch_knowledge.py        # knowledge/raw/ 에 공개 문서 32건 (약 1분)
+uv run python scripts/make_qaset.py             # data/qa/e3_draft.jsonl
 ```
 
-`data/synthetic/` 은 스크립트로 다시 만들 수 있어 저장소에 올리지 않습니다.
+이미지(`data/synthetic/images/`)는 스크립트로 다시 만들 수 있어 올리지 않고, 정답 `labels.jsonl` 은 올립니다.
 
 ## 출처와 라이선스
 
 - 판정기준: 건강검진 실시기준 [별표 4], [별표 4의 별첨] (보건복지부 고시 제2026-6호).
   고시는 저작권법 제7조에 따라 보호 대상이 아닙니다.
-- 국가건강정보포털 문서(예정): 공공누리 제4유형(출처 표시, 비상업, 변경 금지). 원문은 저장소에 올리지 않고
-  수집 스크립트와 출처만 공개합니다.
+- 국가건강정보포털: 공공누리 제4유형(출처 표시, 비상업, 변경 금지). 원문은 저장소에 올리지 않고
+  수집 스크립트와 출처(`knowledge/sources.json`)만 공개합니다. 답변에서는 원문 인용 + 출처 표기를 지킵니다.
+- MedlinePlus 검사 설명: 퍼블릭 도메인 (U.S. National Library of Medicine).

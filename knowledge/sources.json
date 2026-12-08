@@ -1,0 +1,52 @@
+{
+  "kdca": {
+    "publisher": "질병관리청 국가건강정보포털",
+    "license": "공공누리 제4유형 (출처표시 + 상업적 이용금지 + 변경금지)",
+    "license_url": "https://health.kdca.go.kr/healthinfo/biz/health/useGuidance/cpyrhtPolicy.do",
+    "redistribute": false,
+    "url_template": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn={id}",
+    "items": {
+      "6765": {"title": "고혈압", "checkup_items": ["blood_pressure"]},
+      "6855": {"title": "고혈압 환자의 식이요법", "checkup_items": ["blood_pressure"]},
+      "5303": {"title": "고혈압 환자의 운동요법", "checkup_items": ["blood_pressure"]},
+      "5305": {"title": "당뇨병", "checkup_items": ["fasting_glucose"]},
+      "5304": {"title": "고혈당", "checkup_items": ["fasting_glucose"]},
+      "6982": {"title": "당뇨환자의 식이요법", "checkup_items": ["fasting_glucose"]},
+      "6966": {"title": "당뇨환자의 운동요법", "checkup_items": ["fasting_glucose"]},
+      "6715": {"title": "이상지질혈증", "checkup_items": ["total_cholesterol", "hdl", "triglycerides", "ldl"]},
+      "6714": {"title": "이상지질혈증 식사요법", "checkup_items": ["total_cholesterol", "hdl", "triglycerides", "ldl"]},
+      "6694": {"title": "비만", "checkup_items": ["bmi", "waist"]},
+      "6781": {"title": "대사증후군", "checkup_items": ["waist", "blood_pressure", "fasting_glucose", "hdl", "triglycerides"]},
+      "1104": {"title": "빈혈", "checkup_items": ["hemoglobin"]},
+      "5444": {"title": "간기능검사", "checkup_items": ["ast", "alt", "ggt"]},
+      "6673": {"title": "대사이상지방간질환", "checkup_items": ["ast", "alt", "ggt"]},
+      "5310": {"title": "알코올 간질환", "checkup_items": ["ast", "alt", "ggt"]},
+      "5457": {"title": "만성콩팥병", "checkup_items": ["creatinine", "egfr", "urine_protein"]},
+      "6711": {"title": "소변이상(단백뇨)", "checkup_items": ["urine_protein"]},
+      "6561": {"title": "결핵", "checkup_items": ["chest_xray"]}
+    }
+  },
+  "medlineplus": {
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "license": "Public domain (MedlinePlus medical test information)",
+    "license_url": "https://medlineplus.gov/about/using/usingcontent/",
+    "redistribute": true,
+    "url_template": "https://medlineplus.gov/lab-tests/{id}/",
+    "items": {
+      "cholesterol-levels": {"title": "Cholesterol Levels", "checkup_items": ["total_cholesterol", "hdl", "ldl"]},
+      "triglycerides-test": {"title": "Triglycerides Test", "checkup_items": ["triglycerides"]},
+      "blood-glucose-test": {"title": "Blood Glucose Test", "checkup_items": ["fasting_glucose"]},
+      "fasting-for-a-blood-test": {"title": "Fasting for a Blood Test", "checkup_items": ["fasting_glucose", "triglycerides"]},
+      "hemoglobin-test": {"title": "Hemoglobin Test", "checkup_items": ["hemoglobin"]},
+      "liver-function-tests": {"title": "Liver Function Tests", "checkup_items": ["ast", "alt", "ggt"]},
+      "alt-blood-test": {"title": "ALT Blood Test", "checkup_items": ["alt"]},
+      "ast-test": {"title": "AST Test", "checkup_items": ["ast"]},
+      "gamma-glutamyl-transferase-ggt-test": {"title": "GGT Test", "checkup_items": ["ggt"]},
+      "creatinine-test": {"title": "Creatinine Test", "checkup_items": ["creatinine"]},
+      "estimated-glomerular-filtration-rate-egfr-and-gfr-tests": {"title": "eGFR and GFR Tests", "checkup_items": ["egfr"]},
+      "protein-in-urine": {"title": "Protein in Urine", "checkup_items": ["urine_protein"]},
+      "measuring-blood-pressure": {"title": "Measuring Blood Pressure", "checkup_items": ["blood_pressure"]},
+      "tuberculosis-screening": {"title": "Tuberculosis Screening", "checkup_items": ["chest_xray"]}
+    }
+  }
+}
