@@ -6,5 +6,7 @@ runs/
 .env
 # 생성 이미지는 스크립트로 다시 만든다. 정답(labels.jsonl)은 평가셋 고정을 위해 올린다
 data/synthetic/images/
+data/stress/images/
 # 공공누리 제4유형(변경 금지) 원문은 공개 저장소에 올리지 않는다
 knowledge/raw/
+.cache/

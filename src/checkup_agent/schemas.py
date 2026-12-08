@@ -13,7 +13,8 @@ from checkup_agent.classify import CheckupJudgement
 from checkup_agent.criteria import Sex
 
 Layout = Literal["national", "hospital", "minimal"]
-NoiseLevel = Literal[0, 1, 2, 3]
+# 0 원본, 1 스캔, 2 휴대폰 촬영, 3 촬영+가림, 4 고난도(별도 스트레스 세트, render.py 참고)
+NoiseLevel = Literal[0, 1, 2, 3, 4]
 Split = Literal["dev", "test"]
 
 

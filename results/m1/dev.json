@@ -1,0 +1,211 @@
+{
+ "data": "data/synthetic",
+ "split": "dev",
+ "docs": 60,
+ "model": "claude-opus-5-5",
+ "max_attempts": 3,
+ "extraction": {
+  "vision": {
+   "docs": 60,
+   "errors": 0,
+   "first": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "wrong_value_rate": 0.0,
+    "occlusion_hallucination_rate": 0.0,
+    "meta_accuracy": 1.0,
+    "tp": 1046,
+    "wrong": 0,
+    "missed": 0,
+    "extra": 0,
+    "occluded": 22,
+    "occluded_hallucinated": 0,
+    "meta_total": 180,
+    "meta_correct": 180
+   },
+   "final": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "wrong_value_rate": 0.0,
+    "occlusion_hallucination_rate": 0.0,
+    "meta_accuracy": 1.0,
+    "tp": 1046,
+    "wrong": 0,
+    "missed": 0,
+    "extra": 0,
+    "occluded": 22,
+    "occluded_hallucinated": 0,
+    "meta_total": 180,
+    "meta_correct": 180
+   },
+   "f1_by_noise": {
+    "0": [
+     1.0,
+     1.0
+    ],
+    "1": [
+     1.0,
+     1.0
+    ],
+    "2": [
+     1.0,
+     1.0
+    ],
+    "3": [
+     1.0,
+     1.0
+    ]
+   },
+   "f1_by_layout": {
+    "hospital": [
+     1.0,
+     1.0
+    ],
+    "minimal": [
+     1.0,
+     1.0
+    ],
+    "national": [
+     1.0,
+     1.0
+    ]
+   },
+   "pipeline_grades": {
+    "accuracy": 1.0,
+    "wrong_grade_rate": 0.0,
+    "missing_rate": 0.0,
+    "docs_with_wrong_grade": 0,
+    "docs_with_wrong_grade_rate": 0.0
+   },
+   "mean_attempts": 1.0,
+   "regenerated_docs": 0,
+   "verified_rate": 1.0,
+   "cleared_items": 0,
+   "violations": {},
+   "latency_s_per_doc": {
+    "p50": 6.08,
+    "p95": 10.42,
+    "mean": 6.6
+   },
+   "tokens_per_doc": {
+    "input": 5181,
+    "output": 671
+   },
+   "api_equiv_cost_usd_per_doc": 0.0401,
+   "cache_hits": 60
+  },
+  "ocr": {
+   "docs": 60,
+   "errors": 0,
+   "first": {
+    "precision": 0.9911,
+    "recall": 0.8556,
+    "f1": 0.9184,
+    "wrong_value_rate": 0.0089,
+    "occlusion_hallucination_rate": 0.0,
+    "meta_accuracy": 0.9944,
+    "tp": 895,
+    "wrong": 8,
+    "missed": 143,
+    "extra": 0,
+    "occluded": 22,
+    "occluded_hallucinated": 0,
+    "meta_total": 180,
+    "meta_correct": 179
+   },
+   "final": {
+    "precision": 0.9922,
+    "recall": 0.8556,
+    "f1": 0.9189,
+    "wrong_value_rate": 0.0078,
+    "occlusion_hallucination_rate": 0.0,
+    "meta_accuracy": 0.9944,
+    "tp": 895,
+    "wrong": 7,
+    "missed": 144,
+    "extra": 0,
+    "occluded": 22,
+    "occluded_hallucinated": 0,
+    "meta_total": 180,
+    "meta_correct": 179
+   },
+   "f1_by_noise": {
+    "0": [
+     0.9586,
+     0.9586
+    ],
+    "1": [
+     0.9501,
+     0.952
+    ],
+    "2": [
+     0.899,
+     0.899
+    ],
+    "3": [
+     0.8538,
+     0.8538
+    ]
+   },
+   "f1_by_layout": {
+    "hospital": [
+     0.8825,
+     0.8825
+    ],
+    "minimal": [
+     0.9761,
+     0.9776
+    ],
+    "national": [
+     0.8937,
+     0.8937
+    ]
+   },
+   "pipeline_grades": {
+    "accuracy": 0.8486,
+    "wrong_grade_rate": 0.0103,
+    "missing_rate": 0.1411,
+    "docs_with_wrong_grade": 8,
+    "docs_with_wrong_grade_rate": 0.1333
+   },
+   "mean_attempts": 1.03,
+   "regenerated_docs": 2,
+   "verified_rate": 1.0,
+   "cleared_items": 0,
+   "violations": {
+    "unit_mismatch": 3,
+    "urine_unparseable": 1
+   },
+   "latency_s_per_doc": {
+    "p50": 9.31,
+    "p95": 22.91,
+    "mean": 11.95
+   },
+   "tokens_per_doc": {
+    "input": 4004,
+    "output": 1044
+   },
+   "api_equiv_cost_usd_per_doc": 0.037,
+   "cache_hits": 62
+  }
+ },
+ "judgement": {
+  "llm_only": {
+   "accuracy": 0.9839,
+   "wrong_grade_rate": 0.0161,
+   "missing_rate": 0.0,
+   "docs_with_wrong_grade": 13,
+   "docs_with_wrong_grade_rate": 0.2167,
+   "wrong_by_item": {
+    "hemoglobin": 5,
+    "bmi": 4,
+    "waist": 3,
+    "chest_xray": 1,
+    "egfr": 1
+   },
+   "failed_docs": 0
+  }
+ }
+}

@@ -184,7 +184,7 @@ def make_case(
     values = sample_values(rng, sex, age, PROFILES[profile][1])
 
     occluded: list[str] = []
-    if noise == 3:
+    if noise >= 3:
         numeric_ids = [k for k, val in values.items() if isinstance(val, float)]
         occluded = sorted(rng.sample(numeric_ids, rng.randint(1, 2)))
 

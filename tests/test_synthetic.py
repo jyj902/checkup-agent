@@ -74,6 +74,28 @@ def test_html_has_no_grades_and_marks_synthetic(layout: str) -> None:
     assert page.count('class="occ"') == len(case.occluded)
 
 
+@pytest.mark.parametrize("layout", ["national", "hospital", "minimal"])
+def test_stress_html_adds_previous_year_and_glare(layout: str) -> None:
+    case, name, values = make_case("s", layout, 4, "test", 100_007)  # type: ignore[arg-type]
+    page = build_html(case, name, values)
+    assert 'class="page hard"' in page or "page hard" in page
+    assert page.count('class="glare"') == len(case.occluded) >= 1
+    assert 'class="occ"' not in page
+    assert page.count('class="prev"') >= len(case.report.items) - len(case.occluded) - 1
+    for word in ("정상A", "정상B", "질환의심"):
+        assert word not in page
+
+
+def test_previous_values_differ_from_current() -> None:
+    from checkup_agent.render import previous_values
+
+    _, _, values = make_case("s", "national", 4, "test", 3)
+    prev = previous_values(values, random.Random(0))
+    assert prev.keys() == values.keys()
+    numeric = [k for k, v in values.items() if isinstance(v, float)]
+    assert all(prev[k] != values[k] for k in numeric)
+
+
 def test_lab_reference_follows_criteria_boundaries() -> None:
     ast = _ref_band("ast", "M")
     assert _lab_ref(ast, 0) == "≤ 40"
@@ -84,7 +106,7 @@ def test_lab_reference_follows_criteria_boundaries() -> None:
     assert _lab_ref(_ref_band("hdl", "M"), 0) == "≥ 60"
 
 
-@pytest.mark.parametrize("level", [0, 1, 2, 3])
+@pytest.mark.parametrize("level", [0, 1, 2, 3, 4])
 def test_apply_noise_returns_rgb(level: int) -> None:
     from PIL import Image
 
